@@ -46,8 +46,6 @@ layout: playground
 
 <PythonPlayground :code='"print(17 // 5)  # whole groups: 3\nprint(17 % 5)   # remainder: 2\nprint(2 ** 3)   # 2 to the power of 3: 8"' :title='"Groups, leftovers, powers"' :sample-output='"3\n2\n8"' />
 
-Think of sharing 17 sweets among groups of 5.
-
 <p class="small">For positive numbers, <code>//</code> counts whole groups. More generally it rounds division down. Parentheses control the order: <code>(2 + 3) * 4</code>.</p>
 
 <!--

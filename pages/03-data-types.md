@@ -39,7 +39,7 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"age = 20\nprice = 12.5\nname = \"Alice\"\nis_student = True\nprint(type(age), type(name))\nnumber = int(\"25\")\nprint(number + 5)"' :title='"Meet type() and int()"' :sample-output='"<class &#39;int&#39;> <class &#39;str&#39;>\n30"' :editor-height='"190px"' />
+<PythonPlayground :code='"age = 20\nprice = 12.5\nname = \"Alice\"\nis_student = True\nprint(type(age), type(name))\nnumber = int(\"25\")\nprint(number + 5)"' :title='"Meet type() and int()"' :sample-output='"<class &#39;int&#39;> <class &#39;str&#39;>\n30"' :editor-height='"155px"' />
 
 <p class="small">Python is dynamically typed: a name can later refer to a different type. The values themselves still have types.</p>
 

@@ -19,7 +19,7 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"print(\"Welcome to the Python quiz!\")\nscore = 0\nanswer = input(\"What is 2 + 3? \")\nif answer == \"5\":\n    score += 1\nprint(\"Score:\", score)"' :title='"A one-question game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nScore: 1"' :inputs='"5"' :editor-height='"180px"' />
+<PythonPlayground :code='"print(\"Welcome to the Python quiz!\")\nscore = 0\nanswer = input(\"What is 2 + 3? \")\nif answer == \"5\":\n    score += 1\nprint(\"Score:\", score)"' :title='"A one-question game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nScore: 1"' :inputs='"5"' :editor-height='"155px"' />
 
 <p class="small">First display a welcome message. Read text, compare it with the answer, and update the score.</p>
 
@@ -63,7 +63,7 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"def ask(question):\n    answer = input(question[\"prompt\"])\n    if answer == question[\"answer\"]:\n        print(\"Correct!\")\n        return 1\n    print(\"Try that one again next time.\")\n    return 0\n\nquestions = [\n    {\"prompt\": \"What is 2 + 3? \", \"answer\": \"5\"},\n    {\"prompt\": \"First list index? \", \"answer\": \"0\"}\n]\nprint(\"Welcome to the Python quiz!\")\nscore = 0\nfor question in questions:\n    score += ask(question)\nprint(\"Final score:\", score, \"of\", len(questions))"' :title='"The complete game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nCorrect!\nFirst list index? \nCorrect!\nFinal score: 2 of 2"' :inputs='"5\n0"' :editor-height='"265px"' :font-size='14' :console-height='"70px"' />
+<PythonPlayground :code='"def ask(question):\n    answer = input(question[\"prompt\"])\n    if answer == question[\"answer\"]:\n        print(\"Correct!\")\n        return 1\n    print(\"Try that one again next time.\")\n    return 0\n\nquestions = [\n    {\"prompt\": \"What is 2 + 3? \", \"answer\": \"5\"},\n    {\"prompt\": \"First list index? \", \"answer\": \"0\"}\n]\nprint(\"Welcome to the Python quiz!\")\nscore = 0\nfor question in questions:\n    score += ask(question)\nprint(\"Final score:\", score, \"of\", len(questions))"' :title='"The complete game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nCorrect!\nFirst list index? \nCorrect!\nFinal score: 2 of 2"' :inputs='"5\n0"' :editor-height='"170px"' :font-size='14' :console-height='"70px"' />
 
 <!--
 Execute the finished game and answer each prompt. Expect Final score: 2 of 2 for 5 and 0. Now deliberately answer one incorrectly. Explain exact text comparison: spaces and capitalization count. Edit a prompt and its matching answer, then replay. The editor scrolls; walk through the full code before running. No packages or backend are involved.

@@ -33,7 +33,7 @@ function run(owner:string, code:string, options:{timeout?:number; inputs?:string
   // Loading gets a separate generous deadline; execution time starts at ready.
   timer=setTimeout(()=>stop('Python could not load in 60 seconds. Check the local runtime files.'),60000)
   const result=new Promise<string|null>(resolve=>{complete=resolve})
-  worker.postMessage({type:'run',id,code,inputs:options.inputs??[],persistent:options.persistent??false,buffer,base:new URL(import.meta.env.BASE_URL,location.origin).href})
+  worker.postMessage({type:'run',id,namespace:owner,code,inputs:options.inputs??[],persistent:options.persistent??false,buffer,base:new URL(import.meta.env.BASE_URL,location.origin).href})
   return result
 }
 function input(value:string) {

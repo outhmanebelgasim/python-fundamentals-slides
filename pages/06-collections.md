@@ -41,7 +41,7 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nfruits[1] = \"pear\"\nfruits.append(\"mango\")\nfruits.remove(\"orange\")\nprint(len(fruits))\nfor fruit in fruits:\n    print(fruit)"' :title='"Your shopping list"' :sample-output='"apple\n3\napple\npear\nmango"' :editor-height='"220px"' :console-height='"80px"' />
+<PythonPlayground :code='"fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nfruits[1] = \"pear\"\nfruits.append(\"mango\")\nfruits.remove(\"orange\")\nprint(len(fruits))\nfor fruit in fruits:\n    print(fruit)"' :title='"Your shopping list"' :sample-output='"apple\n3\napple\npear\nmango"' :editor-height='"155px"' :console-height='"80px"' />
 
 <p class="small">Square brackets create a list or access an index. <code>len()</code> counts items. A dot accesses a list operation such as <code>append()</code>.</p>
 

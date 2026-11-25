@@ -88,7 +88,7 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"def show_sum(a, b):\n    print(a + b)\n\ndef add(a, b):\n    return a + b\n\nprint(show_sum(5, 3))\nprint(add(5, 3) * 2)"' :title='"Display versus reuse"' :sample-output='"8\nNone\n16"' :editor-height='"210px"' :console-height='"80px"' />
+<PythonPlayground :code='"def show_sum(a, b):\n    print(a + b)\n\ndef add(a, b):\n    return a + b\n\nprint(show_sum(5, 3))\nprint(add(5, 3) * 2)"' :title='"Display versus reuse"' :sample-output='"8\nNone\n16"' :editor-height='"175px"' :console-height='"80px"' />
 
 <p class="small">A function with no explicit <code>return</code> returns <code>None</code>: no result value was supplied.</p>
 

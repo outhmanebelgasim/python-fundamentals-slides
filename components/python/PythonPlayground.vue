@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import {computed,ref,onBeforeUnmount,watch} from 'vue'
-import {useSlideContext} from '@slidev/client'
+import {useIsSlideActive} from '@slidev/client'
 import {usePython} from '../../composables/usePython'
 import PythonEditor from './PythonEditor.vue'
 import PythonConsole from './PythonConsole.vue'
 import PythonInputDialog from './PythonInputDialog.vue'
-const props=withDefaults(defineProps<{title?:string;code:string;showLineNumbers?:boolean;allowEditing?:boolean;showReset?:boolean;timeout?:number;editorHeight?:string;fontSize?:number;consoleHeight?:string;expectedOutput?:string;sampleOutput?:string;inputs?:string; persistent?:boolean}>(),{title:'Python lab',showLineNumbers:true,allowEditing:true,showReset:true,timeout:5000,editorHeight:'180px',fontSize:17,consoleHeight:'100px',inputs:'',persistent:false})
+const props=withDefaults(defineProps<{title?:string;code:string;showLineNumbers?:boolean;allowEditing?:boolean;showReset?:boolean;timeout?:number;editorHeight?:string;fontSize?:number;consoleHeight?:string;expectedOutput?:string;sampleOutput?:string;inputs?:string; persistent?:boolean}>(),{title:'Python lab',showLineNumbers:true,allowEditing:true,showReset:true,timeout:5000,editorHeight:'130px',fontSize:17,consoleHeight:'80px',inputs:'',persistent:false})
 const emit=defineEmits<{executed:[output:string|null]}>()
 const source=ref(props.code),inputLines=ref(props.inputs),interactive=ref(true),copied=ref(false)
 const id=`lab-${Math.random().toString(36).slice(2)}`
-const {state,run,stop,input,clear}=usePython();const {isActive}=useSlideContext()
+const {state,run,stop,input,clear}=usePython();const isActive=useIsSlideActive()
 const owns=computed(()=>state.owner===id)
 const busy=computed(()=>['running','loading','input'].includes(state.status))
 const output=computed(()=>owns.value?state.output:[])
@@ -29,5 +29,5 @@ onBeforeUnmount(()=>{if(owns.value&&busy.value)stop()})
 <PythonInputDialog v-if="owns&&state.status==='input'" :prompt="state.inputPrompt" @submit="input" @cancel="stop()" />
 <p v-if="owns&&state.status==='done'&&expectedOutput" class="feedback">{{output.filter(x=>x.kind==='stdout').map(x=>x.text).join('\n').trim()===expectedOutput.trim()?'✓ Expected output achieved.':'Try again: compare your output with the task.'}}</p>
 </section>
-<section class="print-only static-code"><strong>{{title}} · source</strong><pre>{{code}}</pre><strong>Sample output · illustrative run</strong><pre>{{sampleOutput||expectedOutput||'Output depends on your choices and input.'}}</pre></section>
+<section class="print-only static-code" :class="{'long-code': code.split('\n').length > 12}"><strong>{{title}} · source</strong><pre>{{code}}</pre><strong>Sample output · illustrative run</strong><pre>{{sampleOutput||expectedOutput||'Output depends on your choices and input.'}}</pre></section>
 </template>

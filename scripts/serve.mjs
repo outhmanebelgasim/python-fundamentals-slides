@@ -9,4 +9,4 @@ http.createServer(async (req,res) => {
   let target=file;
   try {if ((await stat(target)).isDirectory()) target=path.join(target,'index.html'); await stat(target)} catch {target=path.join(root,'index.html')}
   try {const content=await readFile(target);res.writeHead(200,{'Content-Type':mime[path.extname(target)] || 'application/octet-stream','Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp'});res.end(content)} catch {res.writeHead(404);res.end()}
-}).listen(4173,'0.0.0.0',()=>console.log('Offline presentation: http://localhost:4173'));
+}).listen(4173,'0.0.0.0',()=>console.log('Présentation hors ligne : http://localhost:4173'));

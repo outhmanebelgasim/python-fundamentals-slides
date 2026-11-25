@@ -1,24 +1,45 @@
-# Validation — 25 November 2026
+# Validation de la refonte française — 25 novembre 2026
 
-Validated on Node 24.19 and Chromium, using the actual production build.
+Vérifications effectuées sur le projet réel avec Node 24.19 et Chromium.
 
-- `npm run typecheck`: passed.
-- `npm run test:unit`: 9 tests passed.
-- All 8 Playwright browser cases passed across the final full/targeted verification runs. The full run initially identified the last diagram overflow; the subsequent entire-deck visual run passed after correction. The final shortcut/navigation rerun passed after giving Run priority over CodeMirror's default binding.
-- Real Python: stdout, stderr, syntax/runtime errors, fresh namespaces, reset, clear output, Ctrl/Command+Enter, cancellation, timeout, and worker recreation passed.
-- Shared-memory interactive input and predefined input passed. Removing isolation headers exercised automatic predefined-input fallback successfully.
-- Challenge feedback, opt-in hints/solutions, the complete quiz, deterministic animation controls, and navigation during execution passed.
-- Every browser case blocks non-local requests. Local runtime, fonts and logos work without external network access.
-- All 43 rendered slides were captured at 1600×900 and visually reviewed. The final bounds report contains `errors: []` and `overflow: []`; all images loaded.
-- `npm run build`: passed. Bundled JavaScript, fonts, logos and local Pyodide are in dist/. Asset notices are copied to dist/licenses/ by postbuild.
-- `npm run export`: passed; PDF has 43 pages at approximately 16:9. The complete PDF was reviewed as a contact sheet; code, challenge goal labeling, chapter titles and quiz source/output were checked individually.
+## Vérifications techniques et fonctionnelles
 
-Generated review artifacts (intentionally ignored by Git):
+- `npm run typecheck` : réussi.
+- `npm run test:unit` : 9 tests réussis, dont les explications d’erreurs françaises.
+- Les 10 cas navigateur ont réussi au fil de l’exécution complète et des reprises ciblées après correction. Le dernier passage ciblé a validé l’ensemble des 43 diapositives et les espacements des SVG après animation.
+- Python réel : sortie standard, sortie d’erreur, erreurs de syntaxe et d’exécution, espaces de noms indépendants, raccourci Ctrl / Commande + Entrée, arrêt, délai maximal, redémarrage du worker, réinitialisation et effacement vérifiés.
+- Entrées : véritables invites françaises, saisie interactive, accents et réponses prédéfinies vérifiés. Le repli automatique fonctionne lorsque les en-têtes d’isolation sont retirés.
+- Défis : validation de la sortie exécutée, indices et solutions volontaires vérifiés. Le quiz complet calcule bien « Score final : 2 sur 2 ».
+- Navigation et commandes pas à pas vérifiées, y compris pendant une exécution.
+- La taille réelle du canvas de chapitre correspond à sa taille projetée et au ratio de pixels utilisé. Les schémas pédagogiques ne contiennent aucun canvas : leurs textes restent en SVG.
+- `npm run dev -- --port 3031` : démarrage réussi ; exécution réelle de « Bonjour, monde ! », document en français, en-tête COOP présent, aucune erreur navigateur. Le serveur de contrôle a ensuite été arrêté.
+
+## Vérifications visuelles
+
+Les 43 diapositives ont été capturées en 1600 × 900 et inspectées. Le dernier rapport contient `errors: []` et `overflow: []`. Toutes les images chargent. La langue HTML est `fr` sur chaque diapositive et les anciens libellés d’interface anglais ont été recherchés.
+
+La vérification a notamment corrigé les débordements près des pieds de page, un panneau d’entrée qui couvrait Exécuter et une animation GSAP qui effaçait les positions des groupes SVG. Un test vérifie désormais que les types et les cellules d’une liste restent espacés après les animations.
+
+Les schémas de réaffectation et de condition ont été inspectés dans leurs états avancés. Le réglage de l’âge est synchronisé avec le code affiché. Aucun texte pédagogique n’est dessiné en texture Three.js. Le mode de mouvement réduit est pris en charge par les composants et le CSS.
+
+## Compilation, PDF et fonctionnement hors ligne
+
+- `npm run build` : réussi ; sources et licences des médias copiées dans `dist/licenses/`.
+- Les tests navigateur bloquent les requêtes non locales : le moteur Python, les polices et les logos fonctionnent sans dépendance réseau externe.
+- `npm run export` : réussi ; 43 pages, titre « Python — De zéro au code », format proche de 16:9.
+- Le PDF a été inspecté sous forme de planche de contact et par rendus de pages ciblées. Les schémas utilisent des états statiques utiles ; les objectifs d’exercice sont clairement distingués des sorties initiales. Le code long est réparti en colonnes pour préserver les pieds de page.
+
+## Artefacts locaux, volontairement exclus de Git
 
 - `output/python-from-zero-to-code.pdf`
-- `output/playwright/slides/01.png` through `43.png`
-- `output/playwright/contact-sheet.png`
+- `output/playwright/slides/01.png` à `43.png`
+- `output/playwright/contact-sheet-fr.png`
+- `output/playwright/reaffectation.png`
+- `output/playwright/condition-fausse.png`
+- `output/playwright/atelier-fr-dev.png`
 - `output/playwright/visual-report.json`
-- `output/playwright/pdf-contact-sheet.png`
+- `output/playwright/pdf-fr-contact-sheet.png`
 
-Known limits: see README.md and DEPENDENCY-AUDIT.md. npm reports 4 high and 4 low upstream Slidev tooling findings. No automatic major-version downgrade was applied. Predefined stdin remains necessary on hosts without isolation headers. Runtime state is intentionally lost on Stop/timeout. Challenge validation checks demonstrated stdout rather than proving every possible implementation correct.
+## Limites conservées
+
+Voir README.md et DEPENDENCY-AUDIT.md. L’audit amont existant signale quatre alertes élevées et quatre faibles dans les outils Slidev ; aucune migration majeure automatique n’a été appliquée. Les traces techniques natives de Python sont authentiques, avec des explications françaises. Les hôtes non isolés utilisent les entrées prédéfinies. Un arrêt abandonne volontairement l’état du moteur. La validation des défis contrôle la sortie de l’exemple, pas toutes les implémentations possibles.

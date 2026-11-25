@@ -33,5 +33,5 @@ onBeforeUnmount(()=>{clearTimeout(copiedTimer);if(owns.value&&busy.value)stop()}
  <p v-if="copyError" class="feedback">Copie indisponible : sélectionnez le code et utilisez Ctrl / ⌘ + C.</p>
  <p v-if="owns&&state.status==='done'&&expectedOutput" class="feedback">{{output.filter(x=>x.kind==='stdout').map(x=>x.text).join('\n').trim()===expectedOutput.trim()?'✓ La sortie correspond à l’objectif.':'Comparez la sortie avec la consigne, puis réessayez.'}}</p>
 </section>
-<section class="print-only static-code" :class="{'long-code':code.split('\n').length>12}"><strong>{{title}} · code source</strong><pre>{{code}}</pre><strong>{{sampleOutputLabel}}</strong><pre>{{sampleOutput||expectedOutput||'La sortie dépend des valeurs et des réponses saisies.'}}</pre></section>
+<section class="print-only static-code" :class="{'long-code':code.split('\n').length>6}"><strong>{{title}} · code source</strong><pre>{{code}}</pre><strong>{{sampleOutputLabel}}</strong><pre>{{sampleOutput||expectedOutput||'La sortie dépend des valeurs et des réponses saisies.'}}</pre></section>
 </template>

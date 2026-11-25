@@ -1,0 +1,3 @@
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html.print .live-only{display:none!important}html.print .print-only{display:block!important}html.print .three-host{display:none!important}html.print .flow-diagram{margin-top:30px}html.print .chapter-scene{display:none!important}html.print .animated-title>*{opacity:1!important;transform:none!important}
+@media print{.live-only{display:none!important}.print-only{display:block!important}.three-host{display:none!important}.chapter-scene{display:none!important}}

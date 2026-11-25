@@ -1,5 +1,5 @@
 # Reference analysis
-Inspected https://github.com/Ray-Man05/SVM-s3-presentation before implementation (25 November 2026).
+Inspected https://github.com/Ray-Man05/SVM-s3-presentation before implementation (25 November 2026), commit `63c7cebc3a5ade545fe5d5aab0f2497b9e6a4623`.
 
 The reference uses Slidev 53, Vue 3 and Three.js. Its media-text and figure-text layouts expose named title/media/figure slots and constrain flexible visualization areas. Global CSS centralizes semantic colors and controls. KernelLift3D uses deterministic datasets, presenter controls, Slidev navigation awareness, and resource disposal. The main deck mixes progressive explanations, mathematical notation and hands-on visual demonstrations.
 

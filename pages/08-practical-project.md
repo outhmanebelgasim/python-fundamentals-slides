@@ -19,7 +19,7 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"print(\"Welcome to the Python quiz!\")\nscore = 0\nanswer = input(\"What is 2 + 3? \")\nif answer == \"5\":\n    score += 1\nprint(\"Score:\", score)"' :title='"A one-question game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nScore: 1"' :inputs='"5"' :editor-height='"155px"' />
+<PythonPlayground :code='"print(\"Welcome to the Python quiz!\")\nscore = 0\nanswer = input(\"What is 2 + 3? \")\nif answer == \"5\":\n    score += 1\nprint(\"Score:\", score)"' :title='"A one-question game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nScore: 1"' :inputs='"5"' :editor-height='"125px"' />
 
 <p class="small">First display a welcome message. Read text, compare it with the answer, and update the score.</p>
 

@@ -5,7 +5,7 @@ import {usePython} from '../../composables/usePython'
 import PythonEditor from './PythonEditor.vue'
 import PythonConsole from './PythonConsole.vue'
 import PythonInputDialog from './PythonInputDialog.vue'
-const props=withDefaults(defineProps<{title?:string;code:string;showLineNumbers?:boolean;allowEditing?:boolean;showReset?:boolean;timeout?:number;editorHeight?:string;fontSize?:number;consoleHeight?:string;expectedOutput?:string;sampleOutput?:string;inputs?:string; persistent?:boolean}>(),{title:'Python lab',showLineNumbers:true,allowEditing:true,showReset:true,timeout:5000,editorHeight:'130px',fontSize:17,consoleHeight:'80px',inputs:'',persistent:false})
+const props=withDefaults(defineProps<{title?:string;code:string;showLineNumbers?:boolean;allowEditing?:boolean;showReset?:boolean;timeout?:number;editorHeight?:string;fontSize?:number;consoleHeight?:string;expectedOutput?:string;sampleOutput?:string;sampleOutputLabel?:string;inputs?:string; persistent?:boolean}>(),{title:'Python lab',showLineNumbers:true,allowEditing:true,showReset:true,timeout:5000,editorHeight:'100px',fontSize:17,consoleHeight:'80px',inputs:'',persistent:false,sampleOutputLabel:'Sample output · illustrative run'})
 const emit=defineEmits<{executed:[output:string|null]}>()
 const source=ref(props.code),inputLines=ref(props.inputs),interactive=ref(true),copied=ref(false)
 const id=`lab-${Math.random().toString(36).slice(2)}`
@@ -29,5 +29,5 @@ onBeforeUnmount(()=>{if(owns.value&&busy.value)stop()})
 <PythonInputDialog v-if="owns&&state.status==='input'" :prompt="state.inputPrompt" @submit="input" @cancel="stop()" />
 <p v-if="owns&&state.status==='done'&&expectedOutput" class="feedback">{{output.filter(x=>x.kind==='stdout').map(x=>x.text).join('\n').trim()===expectedOutput.trim()?'✓ Expected output achieved.':'Try again: compare your output with the task.'}}</p>
 </section>
-<section class="print-only static-code" :class="{'long-code': code.split('\n').length > 12}"><strong>{{title}} · source</strong><pre>{{code}}</pre><strong>Sample output · illustrative run</strong><pre>{{sampleOutput||expectedOutput||'Output depends on your choices and input.'}}</pre></section>
+<section class="print-only static-code" :class="{'long-code': code.split('\n').length > 12}"><strong>{{title}} · source</strong><pre>{{code}}</pre><strong>{{sampleOutputLabel}}</strong><pre>{{sampleOutput||expectedOutput||'Output depends on your choices and input.'}}</pre></section>
 </template>

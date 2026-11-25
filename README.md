@@ -53,8 +53,10 @@ For an offline workshop: install dependencies and Chromium once, build, disconne
 
 ## Media and reference
 
-See `media/SOURCES.md` for every external visual asset and licensing, and `docs/REFERENCE.md` for the inspected reference project. No generated images or approximated logos.
+See `media/SOURCES.md` for every external visual asset and licensing, and `docs/REFERENCE.md` for the inspected reference project. No generated images or approximated logos. Production builds include the source inventory and asset license notices in `dist/licenses/`.
 
 ## Limitations
 
-3D shapes are educational metaphors rather than memory representations. WebGL failure and PDF export fall back to labeled static diagrams. The editor scrolls for the complete quiz. Challenge checks compare actual executed stdout; they check demonstrated behavior, not every possible implementation. The worker keeps the UI responsive, but this is not a security sandbox for hostile Python (Pyodide can access browser capabilities). Use trusted workshop examples. Output is capped at 500 lines and input at 64 KiB per answer.
+3D shapes are educational metaphors rather than memory representations. WebGL failure and PDF export fall back to labeled static diagrams. Editors scroll for longer examples and the complete quiz. Challenge checks compare actual executed stdout; they check demonstrated behavior, not every possible implementation. The worker keeps the UI responsive, but this is not a security sandbox for hostile Python (Pyodide can access browser capabilities). Use trusted workshop examples. Output is capped at 500 lines and input at 64 KiB per answer.
+
+Dependency audit: see `docs/DEPENDENCY-AUDIT.md` for upstream Slidev tooling findings (4 high, 4 low). No automatic major-version downgrade was applied.

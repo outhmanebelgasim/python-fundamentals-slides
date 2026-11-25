@@ -8,6 +8,7 @@ async function run(p:Page){await active(p).getByRole('button',{name:'▶ Run',ex
 const consoleText=(p:Page)=>active(p).locator('.console')
 test('real Python: output, errors, reset, cancellation, timeout and restart',async({page})=>{
  await go(page,5);await run(page);await expect(consoleText(page)).toContainText('Hello, World!',{timeout:60000})
+ await edit(page,'print("shortcut works")');await page.keyboard.press('ControlOrMeta+Enter');await expect(consoleText(page)).toContainText('shortcut works')
  await edit(page,'import sys\nprint(sum([2, 3, 7]))\nprint("warning", file=sys.stderr)');await run(page);await expect(consoleText(page)).toContainText('12');await expect(consoleText(page)).toContainText('warning')
  await edit(page,'print("missing quote)');await run(page);await expect(consoleText(page)).toContainText('SyntaxError');await expect(consoleText(page)).toContainText('Check quotes')
  await edit(page,'secret_value = 123');await run(page);await expect(active(page).locator('.status')).toHaveText('done');await edit(page,'print(secret_value)');await run(page);await expect(consoleText(page)).toContainText('NameError')

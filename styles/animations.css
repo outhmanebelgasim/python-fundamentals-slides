@@ -1,4 +1,6 @@
+@keyframes status-pulse{50%{opacity:.4}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-html.print .live-only{display:none!important}html.print .print-only{display:block!important}html.print .three-host{display:none!important}html.print .flow-diagram{margin-top:30px}html.print .chapter-scene{display:none!important}html.print .animated-title>*{opacity:1!important;transform:none!important}
-@media print{.live-only{display:none!important}.print-only{display:block!important}.three-host{display:none!important}.chapter-scene{display:none!important}}
+html.print .live-only{display:none!important}html.print .print-only{display:block!important}html.print .three-host{display:none!important}html.print .chapter-scene{display:none!important}html.print .animated-title>*{opacity:1!important;transform:none!important}
+@media print{.live-only{display:none!important}.print-only{display:block!important}.three-host,.chapter-scene{display:none!important}}
 html.print .static-code.long-code{display:grid!important;grid-template-columns:1.65fr 1fr;column-gap:20px;align-items:start}html.print .long-code>strong:first-child{grid-column:1;grid-row:1}html.print .long-code>pre:nth-child(2){grid-column:1;grid-row:2}html.print .long-code>strong:nth-child(3){grid-column:2;grid-row:1}html.print .long-code>pre:nth-child(4){grid-column:2;grid-row:2}
+html.print .concept-scene{break-inside:avoid}

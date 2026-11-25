@@ -4,24 +4,24 @@ layout: text
 
 ::title::
 
-# Give a computer clear instructions
+# Programmer, c’est donner des instructions
 
 ::default::
 
-<p class="lead">Programming means writing instructions that a computer can follow.</p>
+<p class="lead">Un programme décrit les actions qu’un ordinateur doit effectuer.</p>
 
 <v-clicks>
 
-- A goal: calculate the cost of your shopping.
-- Instructions: add the prices, then display the total.
-- A program: those instructions written in a language.
+- Un objectif : calculer le prix des courses.
+- Des étapes : additionner les prix, puis afficher le total.
+- Un langage : écrire ces étapes de façon précise.
 
 </v-clicks>
 
-<div class="takeaway">Python is a programming language: a precise way to express your ideas.</div>
+<div class="takeaway">Python est un langage de programmation : une manière de transformer une idée en instructions.</div>
 
 <!--
-Use a recipe analogy: a cook follows steps, but a computer needs explicit instructions. Ask: can “make dinner” be executed without more details? Expected: no. A program can calculate, transform information, or automate repeated tasks. Python syntax gives those instructions a precise form.
+Comparer un programme à une recette. « Prépare le repas » n’est pas assez précis : il faut des étapes et des quantités. Demander au public si l’ordinateur peut deviner une étape oubliée. Réponse attendue : non. Un programme peut calculer, traiter des informations ou automatiser une tâche répétitive. Transition : quel langage utiliser pour débuter ?
 -->
 
 ---
@@ -30,25 +30,25 @@ layout: media-text
 
 ::title::
 
-# One language. Many possibilities.
+# Un langage, de nombreuses possibilités
 
 ::default::
 
-Python reads clearly, has a large community, and provides tools for many kinds of work.
+Python se lit facilement et dispose d’un grand écosystème.
 
-**You can start with one line.**
+**Une première ligne suffit pour commencer.**
 
-You do not need to understand these fields yet. Today we learn the foundations they share.
+Aujourd’hui, nous apprenons les bases communes à ces usages.
 
 ::media::
 
-<div class="domain-row"><img src="/logos/django.svg" alt="Django logo"/><div>Web development<small>Respond to requests and build services</small></div></div>
-<div class="domain-row"><img src="/logos/pytorch.svg" alt="PyTorch logo"/><div>Artificial intelligence<small>Learn patterns from examples</small></div></div>
-<div class="domain-row"><img src="/logos/pandas.svg" alt="pandas logo"/><div>Data science<small>Explore tables and answer questions</small></div></div>
-<div class="domain-row"><i class="i-lucide-workflow text-3xl"/><div>Automation<small>Repeat everyday tasks reliably</small></div></div>
+<div class="domain-row"><img src="/logos/django.svg" alt="Logo Django"/><div>Développement web<small>Créer des services et des sites</small></div></div>
+<div class="domain-row"><img src="/logos/pytorch.svg" alt="Logo PyTorch"/><div>Intelligence artificielle<small>Apprendre à partir d’exemples</small></div></div>
+<div class="domain-row"><img src="/logos/pandas.svg" alt="Logo pandas"/><div>Analyse de données<small>Explorer des tableaux de valeurs</small></div></div>
+<div class="domain-row"><i class="i-lucide-workflow text-3xl"/><div>Automatisation<small>Répéter des tâches du quotidien</small></div></div>
 
 <!--
-Explain one language. many possibilities. in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Présenter les domaines sans expliquer leurs détails techniques. Django, PyTorch et pandas sont des outils de l’écosystème Python ; nous ne les installerons pas. Demander quelle tâche répétitive chacun aimerait automatiser. Retenir un exemple, comme calculer un total. Transition : comment les instructions deviennent-elles un résultat ?
 -->
 
 ---
@@ -57,18 +57,18 @@ layout: figure-text
 
 ::title::
 
-# From an idea to a result
+# De l’idée au résultat
 
 ::default::
 
-An **interpreter** runs Python instructions. Here, Python runs inside your browser.
+L’**interpréteur** est le programme qui exécute nos instructions Python.
 
 ::figure::
 
 <ExecutionFlow/>
 
 <!--
-Step through the four stages. Human idea: show a greeting. Python instruction: print with text in quotes. The interpreter understands Python and executes it; the display is the result. WebAssembly lets the browser host a real Python interpreter. No Python server is involved.
+Utiliser les flèches pas à pas : une idée, du code, l’interpréteur, un résultat. Exemple : saluer la classe. Dans cette présentation, un véritable interpréteur Python fonctionne dans le navigateur grâce à WebAssembly. Le schéma n’illustre pas des composants matériels. Demander où se situe le texte écrit par l’élève. Réponse : dans le code.
 -->
 
 ---
@@ -77,14 +77,14 @@ layout: playground
 
 ::title::
 
-# Your first line of Python
+# Votre première ligne de Python
 
 ::default::
 
-<PythonPlayground :code='"print(\"Hello, World!\")"' :title='"Hello, Python"' :sample-output='"Hello, World!"' />
+<PythonPlayground :code='"print(\"Bonjour, monde !\")"' :title='"Votre premier programme"' :sample-output='"Bonjour, monde !"' />
 
-<div class="takeaway"><code>print()</code> displays a value. Quotes mark text. Parentheses hold what we pass in.</div>
+<div class="takeaway"><code>print()</code> affiche une valeur. Les guillemets délimitent le texte ; les parenthèses entourent ce que l’on transmet.</div>
 
 <!--
-Ask what will appear. Expected: Hello, World! Click Run and wait for the initial runtime download from local files. Edit World to the audience’s name and run again. Quotes are Python syntax; they are not printed. Ctrl or Command Enter runs the code while the editor has focus.
+Demander ce qui sera affiché. Réponse : Bonjour, monde ! Cliquer sur Exécuter et laisser Python démarrer. Remplacer monde par le prénom d’une personne, puis relancer. Les guillemets ne sont pas affichés. Montrer Ctrl ou Commande + Entrée dans l’éditeur. Une petite modification suffit déjà à personnaliser un programme.
 -->

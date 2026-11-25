@@ -1,7 +1,7 @@
 ---
 theme: default
-title: Python — From Zero to Code
-info: An interactive beginner workshop with real browser Python.
+title: Python — De zéro au code
+info: Un atelier interactif pour débutants, avec un véritable interpréteur Python.
 layout: cover
 aspectRatio: 16/9
 canvasWidth: 980
@@ -9,6 +9,8 @@ colorSchema: light
 transition: fade
 highlighter: shiki
 lineNumbers: false
+htmlAttrs:
+  lang: fr
 fonts:
   sans: Inter Variable
   mono: JetBrains Mono
@@ -18,14 +20,14 @@ drawings:
 ---
 
 # Python
-## From Zero to Code
+## De zéro au code
 
-Think clearly. Write a little. Make it run.
+Comprendre une idée. Écrire. Exécuter.
 
-<p class="small">A hands-on workshop · No experience required</p>
+<p class="small">Un atelier pratique · Aucune expérience nécessaire</p>
 
 <!--
-Welcome learners who have never programmed. Explain that we will predict, edit and execute actual Python in the browser. No installation or prior vocabulary is needed for participants. Use arrow keys outside editors; use Run inside a lab. The first runtime initialization may take a few seconds.
+Accueillir les personnes qui n’ont jamais écrit de code. Nous allons prédire, modifier et exécuter de vrais programmes dans le navigateur. Les flèches du clavier naviguent entre les diapositives ; dans l’éditeur, utiliser Exécuter ou Ctrl / Commande + Entrée. Le premier démarrage de Python peut prendre quelques secondes. Encourager les questions dès le début.
 -->
 
 ---
@@ -67,10 +69,10 @@ src: ./pages/09-conclusion.md
 ---
 layout: chapter
 chapter: "→"
-title: "MAKE SOMETHING."
-subtitle: "Start with one idea. Write your next line."
+title: "À VOUS DE CRÉER."
+subtitle: "Une idée, quelques lignes, un premier résultat."
 ---
 
 <!--
-Invite one final question. Remind learners they can revisit every lab, reset the code and try their own ideas. Thank them and end in a stable, readable composition.
+Inviter une dernière question. Rappeler que chaque atelier peut être modifié, exécuté puis réinitialisé. Demander au public de choisir un petit programme à essayer aujourd’hui. Remercier la classe et terminer sur une composition stable, sans animation continue.
 -->

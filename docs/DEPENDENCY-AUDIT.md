@@ -1,6 +1,6 @@
-# Dependency audit
+# Audit des dépendances
 
-Audit performed 25 November 2026. npm reports 4 high and 4 low findings in the Slidev tooling dependency tree. No critical findings. The static build and local runtime do not need an exposed development server. Do not expose the development server or process untrusted presentation files.
+Audit initial du 25 novembre 2026 : npm signalait quatre alertes élevées et quatre faibles dans les dépendances des outils Slidev, sans alerte critique. Le site statique et le moteur local ne nécessitent pas de serveur de développement exposé. Éviter les fichiers de présentation non fiables. Les titres et références des avis ci-dessous sont conservés dans leur forme d’origine.
 
 - @slidev/cli: high; direct.
 - @slidev/client: high; transitive.
@@ -18,4 +18,4 @@ Audit performed 25 November 2026. npm reports 4 high and 4 low findings in the S
 - monaco-editor: low; transitive.
 - pptxgenjs: high; transitive.
 
-Automatic remediation proposes a major Slidev downgrade (53 to 52); it was not applied. Recheck upstream fixes before public hosting.
+La correction automatique proposait de revenir de Slidev 53 à 52 ; elle n’a pas été appliquée. Vérifier les corrections amont avant un hébergement public. La refonte visuelle ne change pas ces dépendances.

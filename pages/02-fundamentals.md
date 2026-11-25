@@ -2,11 +2,11 @@
 layout: chapter
 chapter: "02"
 title: "VARIABLES"
-subtitle: "Give values a name. Make your program change."
+subtitle: "Associer un nom à une valeur, puis la faire évoluer."
 ---
 
 <!--
-Pause here. Introduce the chapter motivation: Give values a name. Make your program change. Ask what the audience already expects, and reassure them that we will proceed one instruction at a time.
+Faire une pause pour annoncer le chapitre. Objectif : Associer un nom à une valeur, puis la faire évoluer. Demander un exemple familier au public. Expliquer que nous allons observer le mécanisme, lire un petit programme, puis le modifier ensemble.
 -->
 
 ---
@@ -15,25 +15,25 @@ layout: text
 
 ::title::
 
-# A few rules make instructions readable
+# Quelques règles pour se comprendre
 
 ::default::
 
 ```python
-# This comment explains the next instruction
-name = "Alice"
-print(name)
+# Un commentaire explique le code
+prenom = "Alice"
+print(prenom)
 
-if True:
-    print("Four spaces inside this block")
+if True:  # ce groupe est toujours exécuté
+    print("Quatre espaces dans le bloc")
 ```
 
-Comments start with `#`. Python usually reads instructions from top to bottom. **Indentation groups instructions.**
+`#` commence un commentaire. L’**indentation** regroupe les instructions.
 
-Use names like `student_age`. Start with a letter or `_`; use letters, digits, and `_`. Names are case-sensitive; avoid keywords such as `if`.
+Un nom comme `age_eleve` commence par une lettre ou `_`. Il peut contenir des chiffres. Les majuscules comptent ; les mots-clés comme `if` sont réservés.
 
 <!--
-Explain a few rules make instructions readable in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Lire le code de haut en bas. Expliquer que if True signifie ici « exécuter ce groupe » ; les conditions seront étudiées plus loin. Faire repérer les quatre espaces. Demander si prenom et Prenom sont le même nom. Réponse : non. Le commentaire est lu par les humains, pas exécuté comme une instruction.
 -->
 
 ---
@@ -42,20 +42,18 @@ layout: figure-text
 
 ::title::
 
-# Names refer to values
+# Un nom fait référence à une valeur
 
 ::default::
 
-`age = 20` assigns a value. `age = 21` reassigns the name.
-
-<div class="takeaway">The arrow is a teaching metaphor. A Python name refers to an object; it is not a fixed physical container.</div>
+Un nom fait **référence à une valeur**. Ce n’est pas une boîte physique.
 
 ::figure::
 
 <Variable3D/>
 
 <!--
-Explain names refer to values in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Avancer avec la flèche droite : nom, valeur, liaison, réaffectation. Demander ce qui change après age = 21. Réponse : la valeur à laquelle age fait référence. Ne pas assimiler une variable à une case mémoire fixe. La scène reste volontairement vectorielle pour rendre la liaison lisible. Revenir à l’étape précédente pour comparer les états.
 -->
 
 ---
@@ -64,12 +62,12 @@ layout: playground
 
 ::title::
 
-# Change the person, change the program
+# Modifiez les valeurs, observez le résultat
 
 ::default::
 
-<PythonChallenge :instruction='"Change name to Sam and age to 21. Display both values."' :code='"name = \"Alice\"\nage = 20\nprint(name)\nprint(age)"' :solution='"name = \"Sam\"\nage = 21\nprint(name)\nprint(age)"' :expected='"Sam\n21"' :hints='["Edit only the two values first.", "Keep quotes around the name, but not the age."]' :kind='"variable"' />
+<PythonChallenge :instruction='"Remplacez le prénom par Sam et l’âge par 21. Affichez les deux valeurs."' :code='"prenom = \"Alice\"\nage = 20\nprint(prenom)\nprint(age)"' :solution='"prenom = \"Sam\"\nage = 21\nprint(prenom)\nprint(age)"' :expected='"Sam\n21"' :hints='["Modifiez les deux valeurs affectées aux noms.", "Gardez les guillemets autour du prénom, pas autour de l’âge."]' :kind='"variable"' />
 
 <!--
-Explain change the person, change the program in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Faire exécuter le programme initial. Demander quelles lignes modifier pour obtenir Sam puis 21. Réponse : les deux affectations, pas les print. Ouvrir les indices uniquement si nécessaire. La solution n’apparaît qu’à la demande. Transition : pourquoi certains éléments ont-ils des guillemets, et d’autres non ?
 -->

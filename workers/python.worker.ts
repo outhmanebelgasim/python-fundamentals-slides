@@ -15,20 +15,31 @@ ctx.onmessage = async ({data:r}: MessageEvent<RunRequest>) => {
     send('ready')
     let outputCount = 0
     const output = (kind:'stdout'|'stderr',text:string)=>{if(outputCount++<500)send(kind,text)}
-    py.setStdout({batched: text=>output('stdout',text)})
+    let pending = ''
+    const decoder = new TextDecoder()
+    const flush = () => {if(pending){output('stdout',pending);pending=''}}
+    py.setStdout({write: bytes=>{
+      pending += decoder.decode(bytes,{stream:true})
+      const lines=pending.split('\n');pending=lines.pop()??''
+      lines.forEach(line=>output('stdout',line))
+      if(pending.length>16384)flush()
+      return bytes.length
+    }})
     py.setStderr({batched: text=>output('stderr',text)})
     let inputIndex = 0
     py.setStdin({stdin:()=> {
+      const prompt=pending
+      flush()
       if (!r.buffer) return r.inputs[inputIndex++]
       const state = new Int32Array(r.buffer,0,2)
       Atomics.store(state,0,0)
-      send('input')
+      send('input',prompt)
       Atomics.wait(state,0,0)
       const length = Atomics.load(state,1)
       return new TextDecoder().decode(Uint8Array.from(new Uint8Array(r.buffer,8,length)))
     }})
     let globals = r.persistent ? saved.get(r.namespace) : undefined
     if(!globals){globals=py.toPy({});if(r.persistent)saved.set(r.namespace,globals)}
-    try {await py.runPythonAsync(r.code,{globals});send('done')} finally {if (!r.persistent) globals.destroy()}
+    try {const result=await py.runPythonAsync(r.code,{globals});if(result instanceof py.ffi.PyProxy)result.destroy();flush();send('done')} finally {flush();if (!r.persistent) globals.destroy()}
   } catch (error) {send('error',String(error))}
 }

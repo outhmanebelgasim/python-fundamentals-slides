@@ -1,17 +1,17 @@
-def ask(question):
-    answer = input(question["prompt"])
-    if answer == question["answer"]:
-        print("Correct!")
+def poser(question):
+    reponse = input(question["enonce"])
+    if reponse == question["reponse"]:
+        print("Bonne réponse !")
         return 1
-    print("Try that one again next time.")
+    print("À revoir pour la prochaine fois.")
     return 0
 
 questions = [
-    {"prompt": "What is 2 + 3? ", "answer": "5"},
-    {"prompt": "First list index? ", "answer": "0"}
+    {"enonce": "Combien font 2 + 3 ? ", "reponse": "5"},
+    {"enonce": "Premier indice d’une liste ? ", "reponse": "0"}
 ]
-print("Welcome to the Python quiz!")
+print("Bienvenue dans le quiz Python !")
 score = 0
 for question in questions:
-    score += ask(question)
-print("Final score:", score, "of", len(questions))
+    score += poser(question)
+print("Score final :", score, "sur", len(questions))

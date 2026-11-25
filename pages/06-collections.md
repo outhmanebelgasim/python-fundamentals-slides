@@ -1,12 +1,12 @@
 ---
 layout: chapter
 chapter: "06"
-title: "COLLECTIONS"
-subtitle: "Keep related values together, in order or by name."
+title: "LISTES ET DICTIONNAIRES"
+subtitle: "Rassembler des valeurs, par position ou par nom."
 ---
 
 <!--
-Pause here. Introduce the chapter motivation: Keep related values together, in order or by name. Ask what the audience already expects, and reassure them that we will proceed one instruction at a time.
+Faire une pause pour annoncer le chapitre. Objectif : Rassembler des valeurs, par position ou par nom. Demander un exemple familier au public. Expliquer que nous allons observer le mécanisme, lire un petit programme, puis le modifier ensemble.
 -->
 
 ---
@@ -15,20 +15,18 @@ layout: figure-text
 
 ::title::
 
-# A list is an ordered collection
+# Une liste conserve un ordre
 
 ::default::
 
-`fruits = ["apple", "banana", "orange"]`
-
-`fruits[0]` is the first item: index 0 means **zero steps from the start**.
+`fruits = ["pomme", "banane", "orange"]`
 
 ::figure::
 
 <ListVisualization/>
 
 <!--
-Explain a list is an ordered collection in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Repérer les valeurs dans les blocs et les indices en dessous. Les deux informations sont visuellement séparées. Ajouter une mangue, modifier le premier élément, puis retirer le dernier. Demander l’indice de banane : 1. Ne pas présenter le départ à zéro comme une règle mathématique universelle ; c’est la convention d’indexation de Python.
 -->
 
 ---
@@ -37,16 +35,16 @@ layout: playground
 
 ::title::
 
-# Read it. Change it. Loop through it.
+# Lire, modifier, puis parcourir une liste
 
 ::default::
 
-<PythonPlayground :code='"fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nfruits[1] = \"pear\"\nfruits.append(\"mango\")\nfruits.remove(\"orange\")\nprint(len(fruits))\nfor fruit in fruits:\n    print(fruit)"' :title='"Your shopping list"' :sample-output='"apple\n3\napple\npear\nmango"' :editor-height='"125px"' :console-height='"80px"' />
+<PythonPlayground :code='"fruits = [\"pomme\", \"banane\", \"orange\"]\nprint(fruits[0])\nfruits[1] = \"poire\"\nfruits.append(\"mangue\")\nfruits.remove(\"orange\")\nprint(len(fruits))\nfor fruit in fruits:\n    print(fruit)"' :title='"Votre liste de courses"' :sample-output='"pomme\n3\npomme\npoire\nmangue"' :editor-height='"145px"' :console-height='"60px"' />
 
-<p class="small">Square brackets create a list or access an index. <code>len()</code> counts items. A dot accesses a list operation such as <code>append()</code>.</p>
+<p class="small">Les crochets créent une liste ou accèdent à un indice. <code>len()</code> compte ses éléments. Le point donne accès à une opération comme <code>append()</code>.</p>
 
 <!--
-Explain read it. change it. loop through it. in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Le code peut défiler dans l’éditeur. Faire prédire la liste finale : pomme, poire, mangue. Afficher len avant la boucle et expliquer pourquoi la longueur vaut trois après un ajout et un retrait. remove retire une valeur ; ce n’est pas un indice. Expliquer la différence entre fruit, un élément courant, et fruits, la liste entière.
 -->
 
 ---
@@ -55,16 +53,16 @@ layout: playground
 
 ::title::
 
-# A dictionary looks up values by key
+# Un dictionnaire utilise des clés
 
 ::default::
 
-<PythonPlayground :code='"student = {\n    \"name\": \"Alice\",\n    \"age\": 20\n}\nprint(student[\"name\"])"' :title='"Labels instead of positions"' :sample-output='"Alice"' />
+<PythonPlayground :code='"eleve = {\n    \"prenom\": \"Alice\",\n    \"age\": 20\n}\nprint(eleve[\"prenom\"])"' :title='"Des étiquettes plutôt que des positions"' :sample-output='"Alice"' :editor-height='"125px"' />
 
-Curly braces hold **key: value** pairs.
+Les accolades regroupent des paires **clé: valeur**.
 
-A list answers “which position?” A dictionary answers “which label?”
+Une liste répond à « quelle position ? ». Un dictionnaire répond à « quelle étiquette ? ».
 
 <!--
-Explain a dictionary looks up values by key in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Comparer une fiche élève à un dictionnaire : une étiquette mène à une information. Expliquer accolades, deux-points et virgules avec les deux paires seulement. Demander ce que renvoie eleve["age"]. Réponse : 20. Il n’y a pas d’indice numérique à mémoriser pour rechercher le prénom.
 -->

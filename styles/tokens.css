@@ -1,1 +1,7 @@
-:root{--blue:#3776ab;--yellow:#ffd343;--dark:#0f172a;--light:#f8fafc;--ink:#1e293b;--muted:#64748b;--success:#22c55e;--error:#ef4444;--line:#dce3eb;--radius:10px;--space:24px;--font:'Inter Variable',sans-serif;--mono:'JetBrains Mono',monospace;--slidev-theme-primary:var(--blue)}
+:root {
+ --blue:#3776ab;--yellow:#ffd343;--dark:#0f172a;--light:#f8fafc;--ink:#1e293b;--muted:#64748b;
+ --success:#22c55e;--error:#ef4444;--line:#dce4ed;--radius:10px;--space:24px;
+ --font:'Inter Variable',sans-serif;--mono:'JetBrains Mono',monospace;--slidev-theme-primary:var(--blue);
+ --editor:#111d30;--editor-bar:#19273c;--editor-line:#2a3a51;--terminal:#0c1524;--on-dark:#e2e8f0;--on-dark-muted:#a2b3ca;
+ --control-font:12px;--diagram-fill:#fff;--diagram-selected:#edf5fb;--diagram-stroke:#b8c9db;
+}

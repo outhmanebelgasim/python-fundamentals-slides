@@ -1,62 +1,67 @@
-# Python — From Zero to Code
+# Python — De zéro au code
 
-43-slide interactive English workshop for absolute beginners. Real Python execution, editable labs, opt-in challenge hints, presenter-controlled 3D diagrams, a complete quiz game, and speaker notes.
+Un atelier interactif de 43 diapositives, en français, pour débutants absolus. Le cours associe schémas vectoriels animés, exemples modifiables, défis guidés et véritable Python dans le navigateur. Le mini-projet final est un quiz jouable dans la présentation.
 
-## Run
+## Démarrer
 
-Requires Node.js 22.12+ (Node 24 recommended) and npm.
+Prérequis : Node.js 22.12 ou supérieur (Node 24 conseillé) et npm.
 
 ```bash
 npm install
-npx playwright install chromium
 npm run dev
 ```
 
-Open the URL printed by Slidev. Arrow keys navigate outside editors; Ctrl/Command+Enter runs the focused lab. Initial Python startup takes a few seconds. Every lab has Run, Stop, Reset, Clear console and Copy controls.
+Ouvrir **http://localhost:3030** ou l’adresse indiquée dans le terminal. Utiliser les flèches pour naviguer, hors de l’éditeur. Dans un atelier : **Exécuter** ou **Ctrl / ⌘ + Entrée**. Le premier démarrage de Python prend quelques secondes. Aucune installation Python ni aucun serveur Python ne sont nécessaires.
+
+## Commandes
 
 ```bash
-npm run typecheck
-npm run test:unit
-npm run build
-npm run test:browser
-npm run test
-npm run export
-npm run preview
+npm run typecheck       # vérification TypeScript
+npm run test:unit       # tests unitaires
+npm run build           # site statique dans dist/
+npx playwright install chromium
+npm run test:browser    # tests sur le site compilé, port 4173
+npm run test            # tests unitaires et navigateur
+npm run export          # PDF dans output/python-from-zero-to-code.pdf
+npm run preview         # site compilé : http://localhost:4173
 ```
 
-Browser tests use the production build on port 4173. Build first. PDF output: `output/python-from-zero-to-code.pdf`. Screenshots and the bounds report: `output/playwright/`. Exported PDF uses source listings, explicitly labeled sample outputs and static diagrams. Interactive controls are hidden.
+Compiler avant les tests navigateur et avant `preview`. Les captures et le bilan de débordement sont dans `output/playwright/`. Le PDF présente le code complet, des sorties d’exemple clairement identifiées et des schémas statiques. Les objectifs des défis sont distingués de la sortie du code initial.
 
-## Architecture
+## Architecture conservée et améliorée
 
-- `slides.md` imports nine chapter files in `pages/`; speaker notes live beside the content.
-- `layouts/` supplies consistent slots and chapter/cover compositions.
-- `components/python/` separates CodeMirror, output, input and challenge UI.
-- `composables/usePython.ts` owns one lazy worker, status, message filtering and timeout.
-- `workers/python.worker.ts` loads local Pyodide, executes actual Python, captures streams and destroys temporary namespace proxies.
-- `components/animations/` shares one lazy Three.js implementation; semantic wrappers expose individual concepts. Scene resources and GSAP timelines are disposed on unmount; inactive slide animations pause.
-- `styles/` centralizes the design system. Shiki highlights Markdown examples; CodeMirror highlights editable Python. UnoCSS supplies utilities and bundled Iconify icons.
+- `slides.md` importe les neuf fichiers de `pages/`. Le contenu et les notes du présentateur sont en français.
+- `layouts/` organise les compositions et les emplacements nommés du cours.
+- `components/python/` sépare l’éditeur CodeMirror, la sortie, la saisie et les défis.
+- `composables/usePython.ts` partage un worker : démarrage différé, messages typés, annulation et délai maximal.
+- `workers/python.worker.ts` exécute réellement Python avec Pyodide. Chaque exemple utilise un espace de noms neuf, sauf demande explicite de persistance.
+- `components/animations/ConceptScene.vue` rassemble les schémas SVG pilotables. Les textes restent vectoriels ; aucune texture ne contient de texte pédagogique.
+- `ChapterScene.vue` et `useThreeScene.ts` réservent Three.js aux chapitres. Le canvas est dimensionné à sa taille réellement projetée, avec anticrénelage et ratio de pixels plafonné à 2.
+- `styles/` centralise les couleurs, les espacements, la typographie et le thème sombre de l’atelier. Shiki colore les exemples statiques ; CodeMirror colore le code éditable.
 
-## Python, input and offline operation
+## Saisie, arrêt et fonctionnement hors ligne
 
-`npm install` runs `npm run runtime`, copying the pinned Pyodide package (WebAssembly, standard library, loader) into `public/pyodide/`. Re-run that command if these files are missing. They are intentionally not committed. Each execution uses a fresh Python globals dictionary unless `persistent` is explicitly enabled. Stop/timeout kills the worker and discards runtime state; the next run starts a new worker.
+L’installation lance `npm run runtime` : les fichiers Pyodide sont copiés dans `public/pyodide/`. Relancer cette commande si les fichiers manquent. Les binaires ne sont pas versionnés.
 
-`input()` is synchronous Python input, backed by a SharedArrayBuffer/Atomics handshake with the UI. The development server and bundled production server send:
+`input()` utilise une vraie entrée Python. Sur un serveur isolé, une boîte de saisie transmet la réponse au worker avec SharedArrayBuffer et Atomics. Les serveurs de développement et de consultation fournissent :
 
 ```
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
 
-Serve on localhost or HTTPS. Other hosts must configure these headers. Without isolation, open Input settings and provide one predefined response per input call. These are actual stdin values, not simulated Python output. Execution timeouts pause while waiting for a live answer; Stop always works.
+Utiliser localhost ou HTTPS. Sans ces en-têtes, Python lit les **réponses prédéfinies**, une par ligne, réglables dans **Entrées du programme**. Le délai d’exécution est suspendu pendant une saisie interactive. **Arrêter**, le délai maximal ou le départ de la diapositive interrompent le worker ; le lancement suivant recrée Python.
 
-For an offline workshop: install dependencies and Chromium once, build, disconnect the internet, and run `npm run preview`. All runtime files, logos and fonts are local. No external APIs or Python backend are required. Opening `dist/index.html` using file:// is unsupported; use the local server. Additional Python packages are outside course scope. Resource links on the final slide need internet.
+Pour présenter hors ligne : installer les dépendances une première fois, compiler, couper Internet et lancer `npm run preview`. Les polices, logos et fichiers Python sont locaux. Ne pas ouvrir `dist/index.html` avec `file://`. Les liens de ressources externes nécessitent Internet.
 
-## Media and reference
+## Visuels et accessibilité
 
-See `media/SOURCES.md` for every external visual asset and licensing, and `docs/REFERENCE.md` for the inspected reference project. No generated images or approximated logos. Production builds include the source inventory and asset license notices in `dist/licenses/`.
+Le logo officiel Python et les logos technologiques sont conservés, sans modification de leurs proportions ni de leurs couleurs. Sources et licences : `media/SOURCES.md`, également copié dans `dist/licenses/`. Aucune image n’est générée par IA. Les SVG sont des schémas techniques originaux, pas des illustrations de marque.
 
-## Limitations
+Les schémas disposent d’étapes, de légendes et de commandes au clavier. Les animations s’arrêtent sur une composition stable, respectent la préférence de mouvement réduit et se mettent en pause hors de leur diapositive. Les ressources Three.js et GSAP sont libérées. Sans WebGL, le décor des chapitres a un repli SVG ; le contenu pédagogique n’en dépend pas.
 
-3D shapes are educational metaphors rather than memory representations. WebGL failure and PDF export fall back to labeled static diagrams. Editors scroll for longer examples and the complete quiz. Challenge checks compare actual executed stdout; they check demonstrated behavior, not every possible implementation. The worker keeps the UI responsive, but this is not a security sandbox for hostile Python (Pyodide can access browser capabilities). Use trusted workshop examples. Output is capped at 500 lines and input at 64 KiB per answer.
+## Limites connues
 
-Dependency audit: see `docs/DEPENDENCY-AUDIT.md` for upstream Slidev tooling findings (4 high, 4 low). No automatic major-version downgrade was applied.
+Les éditeurs défilent pour les exemples longs. La validation des défis compare la sortie réelle au résultat visé ; elle ne prouve pas la validité de toutes les implémentations possibles. Les traces techniques natives de Python restent dans leur langue d’origine, accompagnées d’explications pédagogiques françaises.
+
+Les programmes de l’atelier doivent être de confiance : un worker garde l’interface réactive mais ne constitue pas un bac à sable de sécurité pour du code hostile. La sortie est limitée à 500 lignes et chaque réponse à 64 Kio. Voir `docs/DEPENDENCY-AUDIT.md` pour les alertes de dépendances amont et `docs/VALIDATION.md` pour les vérifications réellement effectuées.

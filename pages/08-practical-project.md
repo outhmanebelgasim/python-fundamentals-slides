@@ -1,12 +1,12 @@
 ---
 layout: chapter
 chapter: "08"
-title: "BUILD YOUR FIRST PROJECT"
-subtitle: "A quiz game made from the ideas you already know."
+title: "VOTRE PREMIER PROJET"
+subtitle: "Un jeu de quiz construit avec les notions apprises."
 ---
 
 <!--
-Pause here. Introduce the chapter motivation: A quiz game made from the ideas you already know. Ask what the audience already expects, and reassure them that we will proceed one instruction at a time.
+Faire une pause pour annoncer le chapitre. Objectif : Un jeu de quiz construit avec les notions apprises. Demander un exemple familier au public. Expliquer que nous allons observer le mécanisme, lire un petit programme, puis le modifier ensemble.
 -->
 
 ---
@@ -15,16 +15,16 @@ layout: playground
 
 ::title::
 
-# Start small: one question
+# Commencer par une seule question
 
 ::default::
 
-<PythonPlayground :code='"print(\"Welcome to the Python quiz!\")\nscore = 0\nanswer = input(\"What is 2 + 3? \")\nif answer == \"5\":\n    score += 1\nprint(\"Score:\", score)"' :title='"A one-question game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nScore: 1"' :inputs='"5"' :editor-height='"125px"' />
+<PythonPlayground :code='"print(\"Bienvenue dans le quiz Python !\")\nscore = 0\nreponse = input(\"Combien font 2 + 3 ? \")\nif reponse == \"5\":\n    score += 1\nprint(\"Score :\", score)"' :title='"Un premier quiz"' :sample-output='"Bienvenue dans le quiz Python !\nCombien font 2 + 3 ? \nScore : 1"' :inputs='"5"' :editor-height='"130px"' />
 
-<p class="small">First display a welcome message. Read text, compare it with the answer, and update the score.</p>
+<p class="small">Afficher un message, lire la réponse, la comparer et mettre le score à jour.</p>
 
 <!--
-Explain start small: one question in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Construire le jeu par étapes : message de bienvenue, score initial, question, réponse, test, score final. Avec 5, le score vaut 1 ; avec 4, il vaut 0. Expliquer les guillemets autour de "5" : input renvoie du texte. Cette comparaison ne nécessite donc pas de conversion numérique.
 -->
 
 ---
@@ -33,24 +33,24 @@ layout: text
 
 ::title::
 
-# Organize the game before expanding it
+# Organiser le jeu avant de l’agrandir
 
 ::default::
 
 <v-clicks>
 
-1. Store each question as a dictionary with `prompt` and `answer` keys.
-2. Keep those dictionaries in a list.
-3. Define `ask(question)` to return 1 for correct, 0 otherwise.
-4. Loop through the list and add each returned point.
-5. Print the final score with the number of questions.
+1. Un dictionnaire décrit une question : `enonce` et `reponse`.
+2. Une liste rassemble les questions.
+3. La fonction `poser(question)` renvoie 1 si la réponse est juste, sinon 0.
+4. Une boucle additionne les points dans `score`.
+5. On affiche le score et le nombre de questions.
 
 </v-clicks>
 
-<div class="takeaway">No new magic. Values + choices + loops + functions.</div>
+<div class="takeaway">Les mêmes briques : valeurs + conditions + boucles + fonctions.</div>
 
 <!--
-Explain organize the game before expanding it in everyday language. Ask the audience to predict the example before revealing or running it. Give time for a response and discuss why it happens. Watch for confusion about the new vocabulary. Connect this idea to the next example.
+Faire retrouver le rôle de chaque notion avant d’afficher le jeu complet. Demander pourquoi une fonction peut être utile. Réponse : pour éviter de répéter la même logique pour chaque question. Expliquer que poser renvoie un point et que le code principal l’ajoute au score. Rien ne nécessite une nouvelle bibliothèque.
 -->
 
 ---
@@ -59,12 +59,12 @@ layout: playground
 
 ::title::
 
-# Play your Python quiz
+# Jouez à votre quiz Python
 
 ::default::
 
-<PythonPlayground :code='"def ask(question):\n    answer = input(question[\"prompt\"])\n    if answer == question[\"answer\"]:\n        print(\"Correct!\")\n        return 1\n    print(\"Try that one again next time.\")\n    return 0\n\nquestions = [\n    {\"prompt\": \"What is 2 + 3? \", \"answer\": \"5\"},\n    {\"prompt\": \"First list index? \", \"answer\": \"0\"}\n]\nprint(\"Welcome to the Python quiz!\")\nscore = 0\nfor question in questions:\n    score += ask(question)\nprint(\"Final score:\", score, \"of\", len(questions))"' :title='"The complete game"' :sample-output='"Welcome to the Python quiz!\nWhat is 2 + 3? \nCorrect!\nFirst list index? \nCorrect!\nFinal score: 2 of 2"' :inputs='"5\n0"' :editor-height='"170px"' :font-size='14' :console-height='"70px"' />
+<PythonPlayground :code='"def poser(question):\n    reponse = input(question[\"enonce\"])\n    if reponse == question[\"reponse\"]:\n        print(\"Bonne réponse !\")\n        return 1\n    print(\"À revoir pour la prochaine fois.\")\n    return 0\n\nquestions = [\n    {\"enonce\": \"Combien font 2 + 3 ? \", \"reponse\": \"5\"},\n    {\"enonce\": \"Premier indice d’une liste ? \", \"reponse\": \"0\"}\n]\nprint(\"Bienvenue dans le quiz Python !\")\nscore = 0\nfor question in questions:\n    score += poser(question)\nprint(\"Score final :\", score, \"sur\", len(questions))"' :title='"Le jeu complet"' :sample-output='"Bienvenue dans le quiz Python !\nCombien font 2 + 3 ? \nBonne réponse !\nPremier indice d’une liste ? \nBonne réponse !\nScore final : 2 sur 2"' :inputs='"5\n0"' :editor-height='"190px"' :font-size='15' :console-height='"60px"' />
 
 <!--
-Execute the finished game and answer each prompt. Expect Final score: 2 of 2 for 5 and 0. Now deliberately answer one incorrectly. Explain exact text comparison: spaces and capitalization count. Edit a prompt and its matching answer, then replay. The editor scrolls; walk through the full code before running. No packages or backend are involved.
+Faire défiler l’éditeur pour présenter l’ensemble du programme. Lancer le quiz : saisir 5 puis 0. Score attendu : 2 sur 2. Rejouer avec une réponse fausse pour tester l’autre branche. Modifier un énoncé avec sa réponse attendue. La comparaison est exacte : les espaces et les majuscules comptent. Le jeu utilise uniquement les notions déjà vues et s’exécute entièrement dans le navigateur.
 -->

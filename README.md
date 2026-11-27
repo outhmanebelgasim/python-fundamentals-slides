@@ -1,67 +1,75 @@
-# Python — De zéro au code
+# Formation Python — Club IA ENS Marrakech
 
-Un atelier interactif de 43 diapositives, en français, pour débutants absolus. Le cours associe schémas vectoriels animés, exemples modifiables, défis guidés et véritable Python dans le navigateur. Le mini-projet final est un quiz jouable dans la présentation.
+Une présentation Slidev en français pour découvrir Python par l’observation, la prédiction et l’expérimentation. Elle s’adresse aux débutants, sans prérequis de programmation. Les exemples, défis guidés et le mini-projet de quiz suivent une progression introductive.
 
-## Démarrer
+## Technologies
 
-Prérequis : Node.js 22.12 ou supérieur (Node 24 conseillé) et npm.
+Slidev, Vue 3, TypeScript, CodeMirror 6, Pyodide dans un Web Worker, GSAP et Three.js pour les scènes de chapitre, UnoCSS, Shiki, Inter et JetBrains Mono. Le code Python des ateliers s’exécute réellement dans le navigateur.
+
+## Prérequis
+
+- Node.js **22.22 ou supérieur** (Node.js 24 recommandé), conformément à la version de Slidev installée.
+- npm **10 ou supérieur** recommandé. Le projet utilise un `package-lock.json` de format 3.
+- Chromium installé avec Playwright uniquement pour les tests navigateur et l’export PDF.
+
+## Installation
 
 ```bash
+git clone <URL_DU_DEPOT>
+cd <DOSSIER_DU_PROJET>
 npm install
+```
+
+Le projet ne publie pas d’URL de dépôt dans cette documentation : remplacez le marqueur par l’adresse fournie par l’équipe. `npm install` prépare également les fichiers Pyodide locaux.
+
+## Développement
+
+```bash
 npm run dev
 ```
 
-Ouvrir **http://localhost:3030** ou l’adresse indiquée dans le terminal. Utiliser les flèches pour naviguer, hors de l’éditeur. Dans un atelier : **Exécuter** ou **Ctrl / ⌘ + Entrée**. Le premier démarrage de Python prend quelques secondes. Aucune installation Python ni aucun serveur Python ne sont nécessaires.
+Ouvrez l’adresse locale affichée par Slidev dans le terminal (par défaut `http://localhost:3030`). Utilisez les flèches pour naviguer. Dans un atelier, lancez le code avec **Exécuter** ou **Ctrl / ⌘ + Entrée**. Le premier démarrage de Python peut prendre quelques secondes.
 
 ## Commandes
 
-```bash
-npm run typecheck       # vérification TypeScript
-npm run test:unit       # tests unitaires
-npm run build           # site statique dans dist/
-npx playwright install chromium
-npm run test:browser    # tests sur le site compilé, port 4173
-npm run test            # tests unitaires et navigateur
-npm run export          # PDF dans output/python-from-zero-to-code.pdf
-npm run preview         # site compilé : http://localhost:4173
-```
+| Commande | Action |
+| --- | --- |
+| `npm run dev` | Démarrer la présentation en développement. |
+| `npm run typecheck` | Vérifier les types TypeScript et Vue. |
+| `npm run test:unit` | Lancer les tests unitaires. |
+| `npm run build` | Compiler le site statique dans `dist/`. |
+| `npm run test:browser` | Tester le site compilé avec Playwright sur le port 4173. |
+| `npm run test` | Lancer les tests unitaires et navigateur. |
+| `npm run export` | Exporter les diapositives en PDF dans `output/python-from-zero-to-code.pdf`. |
+| `npm run preview` | Servir la compilation locale, notamment hors ligne. |
+| `npm run runtime` | Copier les fichiers Pyodide installés vers `public/pyodide/`. |
 
-Compiler avant les tests navigateur et avant `preview`. Les captures et le bilan de débordement sont dans `output/playwright/`. Le PDF présente le code complet, des sorties d’exemple clairement identifiées et des schémas statiques. Les objectifs des défis sont distingués de la sortie du code initial.
+Pour les tests navigateur et l’export PDF, installez Chromium une fois avec `npx playwright install chromium`, puis compilez le projet avant `npm run test:browser` ou `npm run preview`.
 
-## Architecture conservée et améliorée
+## Structure
 
-- `slides.md` importe les neuf fichiers de `pages/`. Le contenu et les notes du présentateur sont en français.
-- `layouts/` organise les compositions et les emplacements nommés du cours.
-- `components/python/` sépare l’éditeur CodeMirror, la sortie, la saisie et les défis.
-- `composables/usePython.ts` partage un worker : démarrage différé, messages typés, annulation et délai maximal.
-- `workers/python.worker.ts` exécute réellement Python avec Pyodide. Chaque exemple utilise un espace de noms neuf, sauf demande explicite de persistance.
-- `components/animations/ConceptScene.vue` rassemble les schémas SVG pilotables. Les textes restent vectoriels ; aucune texture ne contient de texte pédagogique.
-- `ChapterScene.vue` et `useThreeScene.ts` réservent Three.js aux chapitres. Le canvas est dimensionné à sa taille réellement projetée, avec anticrénelage et ratio de pixels plafonné à 2.
-- `styles/` centralise les couleurs, les espacements, la typographie et le thème sombre de l’atelier. Shiki colore les exemples statiques ; CodeMirror colore le code éditable.
+- `slides.md` assemble la couverture et les neuf chapitres de `pages/`.
+- `pages/` contient le contenu pédagogique et les notes du présentateur.
+- `layouts/` définit les compositions partagées des diapositives.
+- `components/python/` contient l’éditeur, la console, la saisie et les défis.
+- `workers/python.worker.ts` exécute le vrai code Python avec Pyodide.
+- `composables/usePython.ts` gère le worker partagé, les espaces de noms, l’arrêt et les délais.
+- `components/animations/` et `composables/` portent les schémas SVG et les scènes de chapitre.
+- `styles/` centralise les couleurs, la typographie, les composants et les animations.
+- `public/` contient les logos et ressources servis par Slidev. Les sources et licences des médias sont consignées dans `media/SOURCES.md`.
 
-## Saisie, arrêt et fonctionnement hors ligne
+## Modifier les diapositives
 
-L’installation lance `npm run runtime` : les fichiers Pyodide sont copiés dans `public/pyodide/`. Relancer cette commande si les fichiers manquent. Les binaires ne sont pas versionnés.
+Modifiez le Markdown français dans le fichier de `pages/` concerné. `slides.md` garde l’ordre du cours. Les layouts, composants Vue et tokens visuels sont partagés : privilégiez leur amélioration à la création de variantes locales. Les exemples d’atelier sont exécutés par Pyodide ; la version PDF affiche un code complet et des sorties d’exemple clairement identifiées.
 
-`input()` utilise une vraie entrée Python. Sur un serveur isolé, une boîte de saisie transmet la réponse au worker avec SharedArrayBuffer et Atomics. Les serveurs de développement et de consultation fournissent :
+## Terminal pédagogique
 
-```
-Cross-Origin-Opener-Policy: same-origin
-Cross-Origin-Embedder-Policy: require-corp
-```
+L’éditeur CodeMirror et la console affichent distinctement le code, la sortie standard, les erreurs et les messages d’état. Pyodide tourne dans un Web Worker ; les espaces de noms sont indépendants par défaut. `input()` prend en charge une saisie interactive avec `SharedArrayBuffer` lorsque les en-têtes COOP/COEP sont présents. Sinon, le programme reçoit les réponses prédéfinies indiquées dans l’atelier. **Arrêter**, le délai maximal et le changement de diapositive interrompent l’exécution.
 
-Utiliser localhost ou HTTPS. Sans ces en-têtes, Python lit les **réponses prédéfinies**, une par ligne, réglables dans **Entrées du programme**. Le délai d’exécution est suspendu pendant une saisie interactive. **Arrêter**, le délai maximal ou le départ de la diapositive interrompent le worker ; le lancement suivant recrée Python.
+Le serveur de développement et `npm run preview` fournissent les en-têtes d’isolation nécessaires. Utilisez `localhost` ou HTTPS. Le worker améliore la réactivité de l’interface, mais ne constitue pas un bac à sable pour exécuter du code hostile.
 
-Pour présenter hors ligne : installer les dépendances une première fois, compiler, couper Internet et lancer `npm run preview`. Les polices, logos et fichiers Python sont locaux. Ne pas ouvrir `dist/index.html` avec `file://`. Les liens de ressources externes nécessitent Internet.
+## PDF et résolution des problèmes
 
-## Visuels et accessibilité
+L’export nécessite Chromium Playwright. Les contrôles interactifs sont remplacés par des résumés imprimables et des états statiques. Si Pyodide ne démarre pas, vérifiez que `public/pyodide/` contient les fichiers locaux ; au besoin, relancez `npm run runtime`. Pour `input()` sans boîte de saisie, utilisez localhost/HTTPS avec les en-têtes COOP/COEP ou renseignez les réponses prédéfinies. Ne lancez pas le PDF ou le serveur de prévisualisation directement depuis `file://`.
 
-Le logo officiel Python et les logos technologiques sont conservés, sans modification de leurs proportions ni de leurs couleurs. Sources et licences : `media/SOURCES.md`, également copié dans `dist/licenses/`. Aucune image n’est générée par IA. Les SVG sont des schémas techniques originaux, pas des illustrations de marque.
-
-Les schémas disposent d’étapes, de légendes et de commandes au clavier. Les animations s’arrêtent sur une composition stable, respectent la préférence de mouvement réduit et se mettent en pause hors de leur diapositive. Les ressources Three.js et GSAP sont libérées. Sans WebGL, le décor des chapitres a un repli SVG ; le contenu pédagogique n’en dépend pas.
-
-## Limites connues
-
-Les éditeurs défilent pour les exemples longs. La validation des défis compare la sortie réelle au résultat visé ; elle ne prouve pas la validité de toutes les implémentations possibles. Les traces techniques natives de Python restent dans leur langue d’origine, accompagnées d’explications pédagogiques françaises.
-
-Les programmes de l’atelier doivent être de confiance : un worker garde l’interface réactive mais ne constitue pas un bac à sable de sécurité pour du code hostile. La sortie est limitée à 500 lignes et chaque réponse à 64 Kio. Voir `docs/DEPENDENCY-AUDIT.md` pour les alertes de dépendances amont et `docs/VALIDATION.md` pour les vérifications réellement effectuées.
+Les vérifications et limites connues sont consignées dans `docs/VALIDATION.md` et `docs/DEPENDENCY-AUDIT.md`.

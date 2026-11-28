@@ -1,7 +1,7 @@
 ---
 theme: default
 title: Python — De zéro au code
-info: Un atelier interactif pour débutants, avec un véritable interpréteur Python.
+info: Formation Python pour débutants, organisée par le Club IA de l’ENS Marrakech, Université Cadi Ayyad.
 layout: cover
 aspectRatio: 16/9
 canvasWidth: 980

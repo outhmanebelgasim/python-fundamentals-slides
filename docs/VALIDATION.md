@@ -1,5 +1,14 @@
 # Validation de la refonte française — 25 novembre 2026
 
+## Vérifications du thème et de l’export — 27 novembre 2026
+
+- `npm run typecheck` : réussi.
+- `npm run build` : réussi.
+- `npm run test` : 9 tests unitaires et 10 tests navigateur réussis. Le navigateur a vérifié les interactions Python réelles, les états d’animation et les 43 diapositives ; `visual-report.json` indique `errors: []` et `overflow: []`.
+- Les captures des diapositives et le PDF ont été parcourus en planches de contact. Le PDF contient 43 pages au format 16:9 ; `pdftotext` confirme que le texte est présent.
+- Le premier essai de `slidev export` a créé un PDF vide : son chemin `/print` chargeait la diapositive normale au lieu du conteneur d’impression. `npm run export` utilise maintenant la route `/export` de Slidev avec Chromium, attend les polices et les images, puis contrôle la présence des pages et une taille minimale du fichier.
+- Les images fournies sont intégrées depuis `public/images/ensm.jpeg` et `public/images/club_ai.jpeg` dans la couverture et la signature des pieds de page.
+
 Vérifications effectuées sur le projet réel avec Node 24.19 et Chromium.
 
 ## Vérifications techniques et fonctionnelles

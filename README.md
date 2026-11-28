@@ -44,7 +44,7 @@ Ouvrez l’adresse locale affichée par Slidev dans le terminal (par défaut `ht
 | `npm run preview` | Servir la compilation locale, notamment hors ligne. |
 | `npm run runtime` | Copier les fichiers Pyodide installés vers `public/pyodide/`. |
 
-Pour les tests navigateur et l’export PDF, installez Chromium une fois avec `npx playwright install chromium`, puis compilez le projet avant `npm run test:browser` ou `npm run preview`.
+Pour les tests navigateur et l’export PDF, installez Chromium une fois avec `npx playwright install chromium`. `npm run export` lance Slidev et Chromium, puis écrit le PDF dans `output/`. Compilez le projet avant `npm run test:browser` ou `npm run preview`.
 
 ## Structure
 
@@ -56,7 +56,7 @@ Pour les tests navigateur et l’export PDF, installez Chromium une fois avec `n
 - `composables/usePython.ts` gère le worker partagé, les espaces de noms, l’arrêt et les délais.
 - `components/animations/` et `composables/` portent les schémas SVG et les scènes de chapitre.
 - `styles/` centralise les couleurs, la typographie, les composants et les animations.
-- `public/` contient les logos et ressources servis par Slidev. Les sources et licences des médias sont consignées dans `media/SOURCES.md`.
+- `public/images/` contient les images de l’ENSM et du Club IA fournies pour la couverture et la signature ; `public/logos/` contient les identités des outils étudiés. Les sources et statuts de licence connus sont consignés dans `media/SOURCES.md`.
 
 ## Modifier les diapositives
 

@@ -9,7 +9,7 @@
     "test": "vitest run && npm run test:browser",
     "test:unit": "vitest run",
     "test:browser": "node node_modules/@playwright/test/cli.js test",
-    "export": "slidev export --output output/python-from-zero-to-code.pdf --timeout 120000",
+    "export": "node scripts/export.mjs",
     "runtime": "node scripts/copy-runtime.mjs",
     "postinstall": "npm run runtime",
     "preview": "node scripts/serve.mjs",

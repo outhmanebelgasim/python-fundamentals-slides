@@ -1,4 +1,19 @@
-# Validation de la refonte française — 25 novembre 2026
+# Validation de la refonte française — 28 novembre 2026
+
+## Vérifications après refactoring — 28 novembre 2026
+
+- `npm run typecheck` : réussi.
+- `npm run test:unit` : 9 tests réussis.
+- `PRESENTATION_DIST_DIR=/tmp/python-presentation-build-verified npm run build -- --out /tmp/python-presentation-build-verified` : compilation et copie des notices réussies.
+- `npm run test:browser` : 12 tests Chromium réussis, dont l’exécution Python réelle,
+  la couverture et les 43 diapositives hors ligne. Les captures indiquent
+  `errors: []` et `overflow: []`.
+- `PRESENTATION_PDF_PATH=/tmp/python-presentation-final.pdf npm run export` : PDF
+  exporté avec 43 pages. `pdfinfo` confirme le format 16:9 ; les pages de couverture
+  et du schéma de condition ont été inspectées.
+- Les deux exemples Python de `snippets/` passent l’analyse syntaxique Python.
+- Les quatre logos de la couverture se chargent ; leurs proportions sont conservées
+  avec `object-fit: contain`.
 
 ## Vérifications du thème et de l’export — 27 novembre 2026
 

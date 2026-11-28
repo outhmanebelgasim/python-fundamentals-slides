@@ -26,6 +26,13 @@ Comprendre une idée. Écrire. Exécuter.
 
 <p class="small">Un atelier pratique · Aucune expérience nécessaire</p>
 
+<img
+  class="cover-python-logo"
+  src="/logos/python.svg"
+  alt="Logo officiel du langage Python"
+  decoding="async"
+/>
+
 <!--
 Accueillir les personnes qui n’ont jamais écrit de code. Nous allons prédire, modifier et exécuter de vrais programmes dans le navigateur. Les flèches du clavier naviguent entre les diapositives ; dans l’éditeur, utiliser Exécuter ou Ctrl / Commande + Entrée. Le premier démarrage de Python peut prendre quelques secondes. Encourager les questions dès le début.
 -->

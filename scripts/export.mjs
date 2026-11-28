@@ -6,7 +6,9 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { chromium } from 'playwright-chromium'
 
 const projectRoot = process.cwd()
-const outputPath = path.resolve(projectRoot, 'output/python-from-zero-to-code.pdf')
+const outputPath = path.resolve(
+  process.env.PRESENTATION_PDF_PATH ?? 'output/python-from-zero-to-code.pdf',
+)
 const slidevEntry = path.resolve(projectRoot, 'node_modules/@slidev/cli/bin/slidev.mjs')
 
 async function findAvailablePort() {

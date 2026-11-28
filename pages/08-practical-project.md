@@ -6,12 +6,24 @@ subtitle: "Un jeu de quiz construit avec les notions apprises."
 ---
 
 <!--
-Faire une pause pour annoncer le chapitre. Objectif : Un jeu de quiz construit avec les notions apprises. Demander un exemple familier au public. Expliquer que nous allons observer le mécanisme, lire un petit programme, puis le modifier ensemble.
+Faire une pause pour annoncer le chapitre. Objectif : construire un jeu de quiz avec les
+notions apprises. Demander un exemple familier au public. Expliquer que nous allons observer
+le mécanisme, lire un petit programme, puis le modifier ensemble.
 -->
 
 ---
 layout: playground
 ---
+
+<script setup lang="ts">
+import firstQuizCode from '../snippets/first-quiz.py?raw'
+
+const firstQuizSampleOutput = [
+  'Bienvenue dans le quiz Python !',
+  'Combien font 2 + 3 ?',
+  'Score : 1',
+].join('\n')
+</script>
 
 ::title::
 
@@ -19,12 +31,20 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"print(\"Bienvenue dans le quiz Python !\")\nscore = 0\nreponse = input(\"Combien font 2 + 3 ? \")\nif reponse == \"5\":\n    score += 1\nprint(\"Score :\", score)"' :title='"Un premier quiz"' :sample-output='"Bienvenue dans le quiz Python !\nCombien font 2 + 3 ? \nScore : 1"' :inputs='"5"' :editor-height='"130px"' />
+<PythonPlayground
+  :code="firstQuizCode"
+  title="Un premier quiz"
+  :sample-output="firstQuizSampleOutput"
+  inputs="5"
+  editor-height="130px"
+/>
 
 <p class="small">Afficher un message, lire la réponse, la comparer et mettre le score à jour.</p>
 
 <!--
-Construire le jeu par étapes : message de bienvenue, score initial, question, réponse, test, score final. Avec 5, le score vaut 1 ; avec 4, il vaut 0. Expliquer les guillemets autour de "5" : input renvoie du texte. Cette comparaison ne nécessite donc pas de conversion numérique.
+Construire le jeu par étapes : message de bienvenue, score initial, question, réponse, test,
+score final. Avec 5, le score vaut 1 ; avec 4, il vaut 0. Expliquer les guillemets autour de
+"5" : input renvoie du texte. Cette comparaison ne nécessite donc pas de conversion numérique.
 -->
 
 ---
@@ -50,12 +70,30 @@ layout: text
 <div class="takeaway">Les mêmes briques : valeurs + conditions + boucles + fonctions.</div>
 
 <!--
-Faire retrouver le rôle de chaque notion avant d’afficher le jeu complet. Demander pourquoi une fonction peut être utile. Réponse : pour éviter de répéter la même logique pour chaque question. Expliquer que poser renvoie un point et que le code principal l’ajoute au score. Rien ne nécessite une nouvelle bibliothèque.
+Faire retrouver le rôle de chaque notion avant d’afficher le jeu complet. Demander pourquoi
+une fonction peut être utile. Réponse : éviter de répéter la même logique pour chaque question.
+Expliquer que poser renvoie un point et que le code principal l’ajoute au score. Rien ne
+nécessite une nouvelle bibliothèque.
 -->
 
 ---
 layout: playground
 ---
+
+<script setup lang="ts">
+import quizCode from '../snippets/quiz.py?raw'
+
+const quizSampleOutput = [
+  'Bienvenue dans le quiz Python !',
+  'Combien font 2 + 3 ?',
+  'Bonne réponse !',
+  'Premier indice d’une liste ?',
+  'Bonne réponse !',
+  'Score final : 2 sur 2',
+].join('\n')
+
+const quizInputs = ['5', '0'].join('\n')
+</script>
 
 ::title::
 
@@ -63,8 +101,20 @@ layout: playground
 
 ::default::
 
-<PythonPlayground :code='"def poser(question):\n    reponse = input(question[\"enonce\"])\n    if reponse == question[\"reponse\"]:\n        print(\"Bonne réponse !\")\n        return 1\n    print(\"À revoir pour la prochaine fois.\")\n    return 0\n\nquestions = [\n    {\"enonce\": \"Combien font 2 + 3 ? \", \"reponse\": \"5\"},\n    {\"enonce\": \"Premier indice d’une liste ? \", \"reponse\": \"0\"}\n]\nprint(\"Bienvenue dans le quiz Python !\")\nscore = 0\nfor question in questions:\n    score += poser(question)\nprint(\"Score final :\", score, \"sur\", len(questions))"' :title='"Le jeu complet"' :sample-output='"Bienvenue dans le quiz Python !\nCombien font 2 + 3 ? \nBonne réponse !\nPremier indice d’une liste ? \nBonne réponse !\nScore final : 2 sur 2"' :inputs='"5\n0"' :editor-height='"190px"' :font-size='15' :console-height='"60px"' />
+<PythonPlayground
+  :code="quizCode"
+  title="Le jeu complet"
+  :sample-output="quizSampleOutput"
+  :inputs="quizInputs"
+  editor-height="190px"
+  :font-size="15"
+  console-height="60px"
+/>
 
 <!--
-Faire défiler l’éditeur pour présenter l’ensemble du programme. Lancer le quiz : saisir 5 puis 0. Score attendu : 2 sur 2. Rejouer avec une réponse fausse pour tester l’autre branche. Modifier un énoncé avec sa réponse attendue. La comparaison est exacte : les espaces et les majuscules comptent. Le jeu utilise uniquement les notions déjà vues et s’exécute entièrement dans le navigateur.
+Faire défiler l’éditeur pour présenter l’ensemble du programme. Lancer le quiz : saisir 5 puis
+0. Score attendu : 2 sur 2. Rejouer avec une réponse fausse pour tester l’autre branche.
+Modifier un énoncé avec sa réponse attendue. La comparaison est exacte : les espaces et les
+majuscules comptent. Le jeu utilise uniquement les notions déjà vues et s’exécute entièrement
+dans le navigateur.
 -->
